@@ -1,0 +1,59 @@
+{
+  "provider": "Demo Cloud",
+  "resources": [
+    {
+      "id": "bucket-prod-assets",
+      "type": "storage_bucket",
+      "public_access": true,
+      "encryption_enabled": false,
+      "logging_enabled": false
+    },
+    {
+      "id": "sg-admin-access",
+      "type": "security_group",
+      "ingress": [
+        {
+          "port": 22,
+          "source": "0.0.0.0/0"
+        },
+        {
+          "port": 443,
+          "source": "0.0.0.0/0"
+        }
+      ]
+    },
+    {
+      "id": "db-customer-prod",
+      "type": "database",
+      "publicly_accessible": true,
+      "encryption_enabled": true
+    },
+    {
+      "id": "role-app-admin",
+      "type": "iam_policy",
+      "actions": [
+        "*"
+      ],
+      "resources": [
+        "*"
+      ]
+    },
+    {
+      "id": "bucket-backups",
+      "type": "storage_bucket",
+      "public_access": false,
+      "encryption_enabled": true,
+      "logging_enabled": true
+    },
+    {
+      "id": "sg-private-api",
+      "type": "security_group",
+      "ingress": [
+        {
+          "port": 443,
+          "source": "10.0.0.0/16"
+        }
+      ]
+    }
+  ]
+}

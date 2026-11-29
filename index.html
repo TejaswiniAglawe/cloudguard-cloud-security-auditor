@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CloudGuard is a browser-based cloud security configuration auditor demo.">
+  <title>CloudGuard | Cloud Security Auditor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">⬡</span> Cloud<span>Guard</span></a>
+    <div class="top-meta"><span class="status-dot"></span> LOCAL DEMO ENVIRONMENT <span class="version">v1.0</span></div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">CLOUD SECURITY POSTURE MANAGEMENT</div>
+      <h1>Find misconfigurations.<br><span>Strengthen your cloud.</span></h1>
+      <p>Audit a cloud configuration JSON file, identify common security risks, and review practical remediation steps — right in your browser.</p>
+      <div class="hero-actions">
+        <button class="btn primary" id="demoBtn">▶ Run sample security audit</button>
+        <label class="btn secondary upload-btn">↑ Upload JSON config<input type="file" id="fileInput" accept=".json,application/json"></label>
+      </div>
+      <p class="privacy-note">🔒 Files are processed locally in your browser. Nothing is uploaded to a server.</p>
+    </section>
+
+    <section class="stats-grid" aria-label="Audit summary">
+      <article class="stat-card"><div class="stat-label">RESOURCES SCANNED</div><div class="stat-value" id="scannedCount">—</div><div class="stat-foot">Cloud resource objects</div></article>
+      <article class="stat-card"><div class="stat-label">CRITICAL FINDINGS</div><div class="stat-value critical" id="criticalCount">—</div><div class="stat-foot">Immediate attention</div></article>
+      <article class="stat-card"><div class="stat-label">HIGH RISK FINDINGS</div><div class="stat-value high" id="highCount">—</div><div class="stat-foot">Prioritize remediation</div></article>
+      <article class="stat-card"><div class="stat-label">SECURITY SCORE</div><div class="stat-value" id="score">—</div><div class="stat-foot">Demo posture score / 100</div></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div><div class="eyebrow">AUDIT RESULTS</div><h2>Security findings</h2></div>
+        <div class="result-actions"><select id="severityFilter" aria-label="Filter by severity"><option value="all">All severities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select><button class="btn small secondary" id="exportBtn" disabled>↓ Export report</button></div>
+      </div>
+      <div id="emptyState" class="empty-state"><div class="empty-icon">⌕</div><h3>Ready to scan</h3><p>Run the sample audit or upload a JSON configuration to see security findings here.</p></div>
+      <div id="findingsList" class="findings-list"></div>
+    </section>
+
+    <section class="panel guide">
+      <div class="eyebrow">HOW IT WORKS</div><h2>What CloudGuard checks</h2>
+      <div class="checks-grid">
+        <div><span>01</span><h3>Public storage</h3><p>Detects storage buckets configured for public access.</p></div>
+        <div><span>02</span><h3>Open network ports</h3><p>Flags SSH and RDP exposed to the public internet.</p></div>
+        <div><span>03</span><h3>Encryption at rest</h3><p>Checks whether storage encryption is enabled.</p></div>
+        <div><span>04</span><h3>Audit logging</h3><p>Identifies resources without access or activity logging.</p></div>
+        <div><span>05</span><h3>Over-permissive IAM</h3><p>Finds wildcard actions or resources in IAM policies.</p></div>
+        <div><span>06</span><h3>Public database access</h3><p>Flags database instances that allow public connectivity.</p></div>
+      </div>
+    </section>
+
+    <footer>CloudGuard educational project · Client-side JSON auditor · Not an official cloud-provider scanner</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
